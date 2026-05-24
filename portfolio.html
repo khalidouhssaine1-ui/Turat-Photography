@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio — Turatphotography · Marrakech</title>
+    <meta name="description" content="Portfolio Turatphotography — Découvrez nos réalisations à Marrakech : hôtels, riads, camps, marques, mariages et lifestyle.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* ===== PORTFOLIO PAGE — SPECIFIC STYLES ===== */
+
+        .port-hero {
+            position: relative;
+            height: 70vh;
+            min-height: 520px;
+            display: flex;
+            align-items: flex-end;
+            overflow: hidden;
+        }
+        .port-hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('Images/Slider/091BD408-1A02-448F-B6BD-6C2DD44A7EB3-1024x683.jpeg') center/cover no-repeat;
+        }
+        .port-hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg,
+                rgba(8,6,2,0.40) 0%,
+                rgba(8,6,2,0.55) 40%,
+                rgba(8,6,2,0.85) 100%);
+        }
+        .port-hero-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            padding: 0 6% 64px;
+        }
+        .port-hero-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--warm);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .port-hero-label::before {
+            content: '';
+            width: 30px;
+            height: 1px;
+            background: var(--warm);
+            flex-shrink: 0;
+        }
+        .port-hero-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(48px, 8vw, 110px);
+            font-weight: 900;
+            color: var(--white);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            line-height: 0.95;
+            margin-bottom: 22px;
+        }
+        .port-hero-desc {
+            font-size: 14px;
+            font-weight: 300;
+            color: rgba(255,255,255,0.55);
+            line-height: 1.8;
+            max-width: 520px;
+            margin-bottom: 44px;
+        }
+        .port-stats {
+            display: flex;
+            gap: 0;
+            border-top: 1px solid rgba(255,255,255,0.12);
+            padding-top: 28px;
+        }
+        .port-stat {
+            padding-right: 44px;
+            border-right: 1px solid rgba(255,255,255,0.12);
+            margin-right: 44px;
+        }
+        .port-stat:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+        .port-stat-num {
+            font-family: var(--f-heading);
+            font-size: clamp(26px, 3.5vw, 42px);
+            font-weight: 700;
+            color: var(--warm);
+            line-height: 1;
+        }
+        .port-stat-label {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.38);
+            margin-top: 5px;
+        }
+
+        /* Filters bar */
+        .port-filters-bar {
+            background: var(--white);
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+            position: sticky;
+            top: 78px;
+            z-index: 100;
+        }
+        .port-filters-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 5%;
+            gap: 16px;
+        }
+        .port-filters-tabs {
+            display: flex;
+            gap: 0;
+            overflow-x: auto;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            flex: 1;
+        }
+        .port-filters-tabs::-webkit-scrollbar { display: none; }
+        .port-tab {
+            font-family: var(--f-body);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(0,0,0,0.38);
+            padding: 18px 20px;
+            border-bottom: 2px solid transparent;
+            transition: var(--transition);
+            white-space: nowrap;
+            background: none;
+            cursor: pointer;
+            margin-bottom: -1px;
+        }
+        .port-tab:hover { color: rgba(0,0,0,0.7); }
+        .port-tab.active {
+            color: var(--text-dark);
+            border-bottom-color: var(--text-dark);
+        }
+        .port-filters-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+            padding: 10px 0;
+        }
+        .port-sort-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(0,0,0,0.5);
+            padding: 8px 14px;
+            border: 1px solid rgba(0,0,0,0.12);
+            background: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .port-sort-btn:hover { border-color: var(--marron); color: var(--marron); }
+        .port-view-btns { display: flex; gap: 6px; }
+        .port-view-btn {
+            width: 34px; height: 34px;
+            border: 1px solid rgba(0,0,0,0.12);
+            background: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: rgba(0,0,0,0.35);
+            transition: var(--transition);
+        }
+        .port-view-btn.active,
+        .port-view-btn:hover {
+            background: var(--text-dark);
+            border-color: var(--text-dark);
+            color: var(--white);
+        }
+
+        /* Portfolio grid section */
+        .port-grid-section {
+            background: var(--white);
+        }
+        .port-grid-wrap {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 20px 5% 80px;
+        }
+
+        /* ===== SINGLE MASONRY GRID — all 13 projects ===== */
+        .port-masonry {
+            display: grid;
+            grid-template-columns: 1.55fr 1fr 1fr;
+            grid-template-rows: repeat(5, 280px);
+            gap: 8px;
+        }
+
+        /* Explicit placements */
+        /* Row 1-2 */
+        .pc-1  { grid-column: 1; grid-row: 1 / 3; }   /* Riad — tall left */
+        .pc-2  { grid-column: 2; grid-row: 1; }
+        .pc-3  { grid-column: 3; grid-row: 1; }
+        .pc-4  { grid-column: 2; grid-row: 2; }
+        .pc-5  { grid-column: 3; grid-row: 2; }
+        /* Row 3 */
+        .pc-6  { grid-column: 1; grid-row: 3; }
+        .pc-7  { grid-column: 2; grid-row: 3; }
+        .pc-8  { grid-column: 3; grid-row: 3; }
+        /* Row 4-5 */
+        .pc-9  { grid-column: 1; grid-row: 4 / 6; }   /* Studio — tall left */
+        .pc-10 { grid-column: 2; grid-row: 4; }
+        .pc-11 { grid-column: 3; grid-row: 4; }
+        .pc-12 { grid-column: 2; grid-row: 5; }
+        .pc-13 { grid-column: 3; grid-row: 5; }
+
+        /* Card base */
+        .port-card {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            background: var(--dark-3);
+        }
+        .port-card-img {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.55s ease;
+        }
+        .port-card:hover .port-card-img { transform: scale(1.06); }
+        .port-card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top,
+                rgba(8,6,2,0.85) 0%,
+                rgba(8,6,2,0.15) 50%,
+                rgba(8,6,2,0) 100%);
+            z-index: 1;
+            transition: var(--transition);
+        }
+        .port-card:hover .port-card-overlay {
+            background: linear-gradient(to top,
+                rgba(8,6,2,0.90) 0%,
+                rgba(8,6,2,0.30) 60%,
+                rgba(8,6,2,0.05) 100%);
+        }
+        .port-card-info {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            z-index: 2;
+            padding: 22px 24px;
+        }
+        .port-card-category {
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--warm);
+            margin-bottom: 6px;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+        .port-card:hover .port-card-category { opacity: 1; transform: translateY(0); }
+        .port-card-name {
+            font-family: var(--f-heading);
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--white);
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+        /* Bigger titles for tall cards */
+        .pc-1 .port-card-name,
+        .pc-9 .port-card-name { font-size: 28px; }
+
+        .port-card-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.55);
+            transition: var(--transition);
+            transform: translateY(5px);
+            opacity: 0;
+        }
+        .port-card:hover .port-card-link { opacity: 1; transform: translateY(0); }
+        .port-card-link::after {
+            content: '→';
+            transition: var(--transition);
+        }
+        .port-card:hover .port-card-link::after { transform: translateX(4px); color: var(--warm); }
+
+        /* Hidden by filter */
+        .port-card.hidden { display: none; }
+
+        /* CTA */
+        .port-cta {
+            background: var(--dark);
+            padding: 80px 0;
+            text-align: center;
+        }
+        .port-cta-sub {
+            font-size: 13px;
+            font-weight: 300;
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 14px;
+        }
+        .port-cta-title {
+            font-family: var(--f-heading);
+            font-size: clamp(26px, 3.5vw, 50px);
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.25;
+            margin-bottom: 40px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .port-masonry {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: none;
+            }
+            .pc-1, .pc-2, .pc-3, .pc-4, .pc-5,
+            .pc-6, .pc-7, .pc-8, .pc-9, .pc-10,
+            .pc-11, .pc-12, .pc-13 {
+                grid-column: auto;
+                grid-row: auto;
+                height: 260px;
+            }
+            .pc-1 { grid-column: 1 / 3; }
+            .pc-9 { grid-column: 1 / 3; }
+            .pc-1 .port-card-name, .pc-9 .port-card-name { font-size: 22px; }
+            .port-stats { flex-wrap: wrap; gap: 20px; }
+            .port-stat { border-right: none; margin-right: 0; padding-right: 0; }
+        }
+
+        @media (max-width: 640px) {
+            .port-masonry {
+                grid-template-columns: 1fr;
+            }
+            .pc-1, .pc-9 { grid-column: 1; }
+            .port-masonry .port-card { height: 240px; }
+            .port-hero-title { letter-spacing: 1px; }
+            .port-filters-right { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<header id="header" class="scrolled">
+    <nav class="nav">
+        <a href="index.html" class="nav-logo">
+            <img src="Logo%20Transparent.png" alt="Turat Photography" class="logo-img">
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="portfolio.html" class="active-link">Portfolio</a></li>
+            <li><a href="index.html#about">À Propos</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="index.html#contact" class="btn-nav">Réserver un Shooting</a>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+</header>
+
+<!-- ===== HERO PORTFOLIO ===== -->
+<section class="port-hero">
+    <div class="port-hero-bg"></div>
+    <div class="port-hero-overlay"></div>
+    <div class="port-hero-content">
+        <p class="port-hero-label">Nos Réalisations</p>
+        <h1 class="port-hero-title">PORTFOLIO</h1>
+        <p class="port-hero-desc">
+            Découvrez une sélection de nos projets réalisés à Marrakech<br>
+            pour des hôtels, riads, camps, marques et particuliers.
+        </p>
+        <div class="port-stats">
+            <div class="port-stat">
+                <div class="port-stat-num">250+</div>
+                <div class="port-stat-label">Projets réalisés</div>
+            </div>
+            <div class="port-stat">
+                <div class="port-stat-num">120+</div>
+                <div class="port-stat-label">Clients satisfaits</div>
+            </div>
+            <div class="port-stat">
+                <div class="port-stat-num">8+</div>
+                <div class="port-stat-label">Années d'expérience</div>
+            </div>
+            <div class="port-stat">
+                <div class="port-stat-num">100%</div>
+                <div class="port-stat-label">Passion &amp; Créativité</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FILTERS BAR ===== -->
+<div class="port-filters-bar">
+    <div class="port-filters-inner">
+        <div class="port-filters-tabs" id="portFilters">
+            <button class="port-tab active" data-filter="all">Tout</button>
+            <button class="port-tab" data-filter="hotels">Hôtels &amp; Riads</button>
+            <button class="port-tab" data-filter="camps">Camps &amp; Expériences</button>
+            <button class="port-tab" data-filter="brands">Brands</button>
+            <button class="port-tab" data-filter="street">Street Tour</button>
+            <button class="port-tab" data-filter="studio">Studio</button>
+            <button class="port-tab" data-filter="events">Events</button>
+            <button class="port-tab" data-filter="lifestyle">Particuliers</button>
+        </div>
+        <div class="port-filters-right">
+            <button class="port-sort-btn">
+                Trier par <i class="fas fa-chevron-down" style="font-size:9px;"></i>
+            </button>
+            <div class="port-view-btns">
+                <button class="port-view-btn active" id="viewGrid" title="Vue grille"><i class="fas fa-th"></i></button>
+                <button class="port-view-btn" id="viewList" title="Vue liste"><i class="fas fa-th-large"></i></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== PORTFOLIO GRID — ALL PROJECTS ===== -->
+<section class="port-grid-section">
+    <div class="port-grid-wrap">
+        <div class="port-masonry" id="portMasonry">
+
+            <!-- 1 — Riad Photography (tall, spans 2 rows) -->
+            <div class="port-card pc-1" data-category="hotels">
+                <div class="port-card-img" style="background:linear-gradient(160deg,#2C1A0A 0%,#6B3A18 50%,#9B6040 100%)"></div>
+                <div class="port-card-overlay"></div>
+                <div class="port-card-info">
+                    <p class="port-card-category">Riad Kasbah</p>
+                    <h3 class="port-card-name">Riad Photography</h3>
+                    <span class="port-card-link">Voir le projet</span>
+                </div>
+            </div>
+
+            <!-- 2 — Camp Experience -->
+            <div class="port-card pc-2" data-category="camps">
+                <div class="port-card-img" style="background:linear-gradient(160deg,#1A1A08 0%,#3C3810 50%,#6A5E1A 100%)"></div>
+                <div class="port-card-overlay"></div>
+                <div class="port-card-info">
+                    <p class="port-card-category">Agafay Luxury Camp</p>
+                    <h3 class="port-card-name">Camp Experience</h3>
+                    <span class="port-card-link">Voir le projet</span>
+                </div>
+            </div>
+
+            <!-- 3 — Brand Campaign -->
+            <div class="port-card pc-3" data-category="brands">
+                <div class="port-card-img" style="background:linear-gradient(160deg,#200A0A 0%,#3A1010 50%,#6B2A20 100%)"></div>
+                <div class="port-card-overlay"></div>
+                <div class="port-card-info">
+                    <p class="port-card-category">LoveBrand</p>
+                    <h3 class="port-card-name">Brand Campaign</h3>
+                    <span class="port-card-link">Voir le projet</span>
+                </div>
+            </div>
+
+            <!-- 4 — Hotel Photography -->
+            <div class="port-card pc-4" data-category="hotels">
+                <div class="port-card-img" style="background:linear-gradient(160deg,#0A1820 0%,#1C3040 50%,#2C506A 100%)"></div>
+                <div class="port-card-overlay"></div>
+                <div class="port-card-info">
+                    <p class="port-card-category">Amanjena Resort</p>
+                    <h3 class="port-card-name">Hotel Photography</h3>
+                    <span class="port-card-link">Voir le projet</span>
+                </div>
+            </div>
+
+            <!-- 5 — Branding Content -->
+            <div class="port-card pc-5" data-category="brands">
+                <div class="port-card-img" style="background:linear-gradient(160deg,#1A0C08 0%,#3A2010 50%,#6B4020 100%)"></div>
+                <div class="port-card-overlay"></div>
+                <div class="port-card-info">
+                    <p class="port-card-category">Café 003</p>
+                    <h3 class="port-card-name">Branding Content</h3>
+                    <span class="port-card-link">Voir le projet</span>
+                </div>
+            </div>
+
+            <!-- 6 — Street Tour Shooting -->
+            <div class="port-card pc-6" data-category="street">
+                <div class="port-card-img" style="background:linear-gradient(160deg,#18102A 0%,#2A1A4A 50%,#4A3A6A 100%)"></div>
+                <div class="port-card-overlay"></div>
+                <div class="port-card-info">
+                    <p class="port-card-category">Medina Marrakech</p>
+                    <h3 class="port-card-name">Street Tour Shooting</h3>
+                    <span class="port-card-link">Voir le projet</span>
+                </div>
+            </div>
+
+            <!-- 7 — Events & Moments -->
+            <div class="port-card pc-7" data-category="events">
+                <div class="port-card-img" style="background:linear-gradient(160deg,#100818 0%,#2A1438 50%,#482058 100%)"></div>
+                <div class="port-card-overlay"></div>
+                <div class="port-card-info">
+                    <p class="port-card-category">Private Event</p>
+                    <h3 class="port-card-name">Events &amp; Moments</h3>
+                    <span class="port-card-link">Voir le projet</span>
+                </div>
+            </div>
+
+            <!-- 8 — Sunset Moments -->
+            <div class="port-card pc-8" data-category="camps">
+                <div class="port-card-img" style="background:linear-gradient(160deg,#1A0A00 0%,#3C1800 50%,#6B3500 100%)"></div>
+                <div class="port-card-overlay"></div>
+                <div class="port-card-info">
+                    <p class="port-card-category">Desert Experience</p>
+                    <h3 class="port-card-name">Sunset Moments</h3>
+                    <span class="port-card-link">Voir le projet</span>
+                </div>
+            </div>
+
+            <!-- 9 — Studio Photography (tall, spans 2 rows) -->
+            <div class="port-card pc-9" data-category="studio">
+                <div class="port-card-img" style="background:linear-gradient(160deg,#0A0808 0%,#1C1410 50%,#302020 100%)"></div>
+                <div class="port-card-overlay"></div>
+                <div class="port-card-info">
+                    <p class="port-card-category">Studio</p>
+                    <h3 class="port-card-name">Studio Photography</h3>
+                    <span class="port-card-link">Voir le projet</span>
+                </div>
+            </div>
+
+            <!-- 10 — Graduation Ceremony -->
+            <div class="port-card pc-10" data-category="events">
+                <div class="port-card-img" style="background:linear-gradient(160deg,#1A1408 0%,#382A10 50%,#5A4020 100%)"></div>
+                <div class="port-card-overlay"></div>
+                <div class="port-card-info">
+                    <p class="port-card-category">Événement · Portrait</p>
+                    <h3 class="port-card-name">Graduation Ceremony</h3>
+                    <span class="port-card-link">Voir le projet</span>
+                </div>
+            </div>
+
+            <!-- 11 — Mariage Agafay -->
+            <div class="port-card pc-11" data-category="events">
+                <div class="port-card-img" style="background:linear-gradient(160deg,#1A0A1A 0%,#3A1A3A 50%,#5C2A5C 100%)"></div>
+                <div class="port-card-overlay"></div>
+                <div class="port-card-info">
+                    <p class="port-card-category">Mariage · Agafay</p>
+                    <h3 class="port-card-name">Mariage Agafay</h3>
+                    <span class="port-card-link">Voir le projet</span>
+                </div>
+            </div>
+
+            <!-- 12 — Tourists Tour Marrakech -->
+            <div class="port-card pc-12" data-category="lifestyle">
+                <div class="port-card-img" style="background:linear-gradient(160deg,#100A1A 0%,#201530 50%,#3A2850 100%)"></div>
+                <div class="port-card-overlay"></div>
+                <div class="port-card-info">
+                    <p class="port-card-category">Lifestyle · Tourism</p>
+                    <h3 class="port-card-name">Tourists Tour Marrakech</h3>
+                    <span class="port-card-link">Voir le projet</span>
+                </div>
+            </div>
+
+            <!-- 13 — Real Estate Luxe -->
+            <div class="port-card pc-13" data-category="hotels">
+                <div class="port-card-img" style="background:linear-gradient(160deg,#0A1808 0%,#183010 50%,#2A5018 100%)"></div>
+                <div class="port-card-overlay"></div>
+                <div class="port-card-info">
+                    <p class="port-card-category">Immobilier · Intérieur</p>
+                    <h3 class="port-card-name">Real Estate Luxe</h3>
+                    <span class="port-card-link">Voir le projet</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="port-cta">
+    <div class="container">
+        <p class="port-cta-sub">Vous avez un projet en tête ?</p>
+        <h2 class="port-cta-title">
+            Créons ensemble des images<br>qui racontent votre histoire.
+        </h2>
+        <div class="cta-btns">
+            <a href="index.html#contact" class="btn-primary">
+                <i class="fas fa-camera"></i> Demander un Devis
+            </a>
+            <a href="https://wa.me/212711913491" target="_blank" rel="noopener" class="btn-whatsapp">
+                <i class="fab fa-whatsapp"></i> Parler sur WhatsApp
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <img src="Logo%20Transparent.png" alt="Turat Photography" class="logo-img logo-img-footer">
+                </div>
+                <p>Studio photo professionnel à Marrakech, spécialisé en photographie hôtelière, commerciale et lifestyle.</p>
+                <div class="footer-social">
+                    <a href="https://www.instagram.com/turatphotography/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/turatphotography/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.tiktok.com/turatphotography/" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://wa.me/212711913491" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="mailto:abdelfattah.mahdii@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+            <div class="footer-nav">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="index.html#services">Services</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="index.html#about">À Propos</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-services">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="index.html#services">Studio Photography</a></li>
+                    <li><a href="index.html#services">Hôtels &amp; Riads</a></li>
+                    <li><a href="index.html#services">Camps &amp; Expériences</a></li>
+                    <li><a href="index.html#services">Brand Content</a></li>
+                    <li><a href="index.html#services">Events &amp; Mariages</a></li>
+                    <li><a href="index.html#services">Street &amp; Lifestyle</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact</h4>
+                <p><i class="fas fa-phone"></i><a href="tel:+212711913491">+212 711 913 491</a></p>
+                <p><i class="fas fa-envelope"></i><a href="mailto:abdelfattah.mahdii@gmail.com">abdelfattah.mahdii@gmail.com</a></p>
+                <p><i class="fas fa-map-marker-alt"></i><span>Marrakech, Maroc</span></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Turatphotography. Tous droits réservés.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ===== WHATSAPP FLOAT ===== -->
+<a href="https://wa.me/212711913491" target="_blank" rel="noopener" class="whatsapp-float" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+(function () {
+    /* Navbar scroll */
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+        header.classList.toggle('scrolled', window.scrollY > 10);
+    });
+    if (window.scrollY <= 10) header.classList.remove('scrolled');
+
+    /* Hamburger */
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('open');
+        navLinks.classList.toggle('open');
+    });
+
+    /* Filter tabs */
+    const tabs  = document.querySelectorAll('.port-tab');
+    const cards = document.querySelectorAll('.port-card');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            const filter = tab.dataset.filter;
+            cards.forEach(card => {
+                const match = filter === 'all' || card.dataset.category === filter;
+                card.classList.toggle('hidden', !match);
+            });
+        });
+    });
+
+    /* View toggle */
+    document.getElementById('viewGrid').addEventListener('click', function () {
+        this.classList.add('active');
+        document.getElementById('viewList').classList.remove('active');
+    });
+    document.getElementById('viewList').addEventListener('click', function () {
+        this.classList.add('active');
+        document.getElementById('viewGrid').classList.remove('active');
+    });
+})();
+</script>
+</body>
+</html>
